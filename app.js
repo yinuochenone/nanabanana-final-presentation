@@ -23,7 +23,7 @@
   function audio() {
     if (!ac) {
       ac = new (window.AudioContext || window.webkitAudioContext)();
-      master = ac.createGain(); master.gain.value = 0.55;
+      master = ac.createGain(); master.gain.value = 1.0;
       const comp = ac.createDynamicsCompressor(); master.connect(comp); comp.connect(ac.destination);
     }
     if (ac.state === 'suspended') ac.resume();
@@ -44,7 +44,7 @@
     env(g, t, Math.min(0.08, dur / 3), peak, dur); s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t + dur + 0.1);
   }
   const SFX = {
-    whoosh(d = 0, up = true) { const t = now() + d; noise(t, 0.42, 0.22, 'bandpass', up ? 350 : 2200, up ? 2600 : 380, 1.4); },
+    whoosh(d = 0, up = true) { const t = now() + d; noise(t, 0.42, 0.45, 'bandpass', up ? 350 : 2200, up ? 2600 : 380, 1.4); },
     pop(d = 0, k = 0) { const t = now() + d, f = 520 * Math.pow(1.122, k); osc('sine', f * 1.6, f * 0.55, t, 0.12, 0.35); noise(t, 0.03, 0.08, 'highpass', 3000); },
     tick(d = 0) { const t = now() + d; osc('square', 2400, 0, t, 0.018, 0.035, 0.001); },
     ding(d = 0, f = 1320) { const t = now() + d; osc('triangle', f, 0, t, 0.6, 0.18); osc('sine', f * 1.5, 0, t, 0.45, 0.07); },
@@ -68,7 +68,7 @@
   const PRIME = 2112 / 48000, LOOP = 28 * 4 * 60 / 115; // AAC priming, 28 bars at 115 BPM
   const mus = { buf: {}, src: {}, gain: {}, bus: null };
   async function loadMusic() {
-    mus.bus = ac.createGain(); mus.bus.gain.value = muted ? 0 : 0.9; mus.bus.connect(ac.destination);
+    mus.bus = ac.createGain(); mus.bus.gain.value = muted ? 0 : 1.0; mus.bus.connect(ac.destination);
     await Promise.all(STEMS.map(async n => { try { const r = await fetch(`assets/music/${n}.m4a`); mus.buf[n] = await ac.decodeAudioData(await r.arrayBuffer()); } catch (e) { console.warn('music', n, e); } }));
   }
   function stemStart(n, t) {
@@ -265,7 +265,7 @@
     if (e.target.tagName === 'VIDEO') { const v = e.target; v.muted = muted; if (v.paused) v.play(); else v.pause(); return; } const r = stage.getBoundingClientRect(); go(e.clientX < r.left + r.width * 0.25 ? -1 : 1); });
   let mt; addEventListener('mousemove', () => { document.body.classList.add('mouse'); clearTimeout(mt); mt = setTimeout(() => document.body.classList.remove('mouse'), 1800); });
   function toast(t) { const el = document.getElementById('toast'); el.textContent = t; el.style.opacity = 1; clearTimeout(el._t); el._t = setTimeout(() => el.style.opacity = 0, 1200); }
-  function toggleMute() { muted = !muted; if (mus.bus) mus.bus.gain.setTargetAtTime(muted ? 0 : 0.9, now(), 0.05); toast(muted ? 'Sound off (M)' : 'Sound on (M)'); document.getElementById('bmute').textContent = muted ? 'Sound: off' : 'Sound: on'; }
+  function toggleMute() { muted = !muted; if (mus.bus) mus.bus.gain.setTargetAtTime(muted ? 0 : 1.0, now(), 0.05); toast(muted ? 'Sound off (M)' : 'Sound on (M)'); document.getElementById('bmute').textContent = muted ? 'Sound: off' : 'Sound: on'; }
   function toggleFS() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.(); }
   document.getElementById('bprev').onclick = () => go(-1);
   document.getElementById('bnext').onclick = () => go(1);
@@ -275,7 +275,7 @@
   document.getElementById('bpdf').onclick = () => window.print();
 
   function begin() {
-    if (started) return; started = true; audio(); loadMusic();
+    if (started) return; started = true; audio(); loadMusic(); play('chime', 0, [784, 1047]); toast('Sound on · press M to mute');
     const st = document.getElementById('start'); st.style.pointerEvents = 'none'; st.style.transition = 'opacity .4s'; st.style.opacity = 0; setTimeout(() => st.remove(), 450);
     const h = parseInt(location.hash.slice(1), 10);
     const i = h >= 1 && h <= slides.length ? h - 1 : 0;
