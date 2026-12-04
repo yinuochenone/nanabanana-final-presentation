@@ -1,0 +1,206 @@
+:root {
+  --cream: #FFF4DA; --paper: #FFFBEF; --cream2: #FBE6B4;
+  --ink: #2A1A0B; --ink2: #4A3420; --night: #1E120A; --sand: #EAD9B5;
+  --yellow: #FFD45A; --orange: #E8772E; --orange2: #C9561A; --rust: #A8461A;
+  --green: #5E8C3F; --leaf: #24452B; --pink: #F29BB0; --muted: #7A6248;
+}
+body { font-family: 'Outfit', Arial, sans-serif; font-size: 32px; line-height: 1.3; color: #2A1A0B; }
+
+section { counter-increment: page; background: #FFF4DA; color: #2A1A0B; padding: 112px 128px 160px; box-sizing: border-box; display: flex; flex-direction: column; }
+section.dark { background: #2A1A0B; color: #FFF4DA; }
+section.paper2 { background: #FBE6B4; }
+
+/* motion */
+@keyframes rise { from { opacity: 0; transform: translateY(40px); } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes pop { from { transform: scale(.4); } }
+@property --n { syntax: '<integer>'; inherits: false; initial-value: 0 }
+@keyframes count { from { --n: 0 } }
+.a { animation: rise .6s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * 100ms); }
+.f { animation: fade .5s ease-out both; animation-delay: calc(var(--i, 0) * 100ms); }
+.pop { animation: pop .55s cubic-bezier(.3,1.5,.5,1) both, fade .2s linear both; animation-delay: calc(var(--i, 0) * 120ms); }
+.n { animation: count 1.2s ease-out both; }
+
+/* header */
+.kick { font-size: 26px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: #A8461A; margin-bottom: 14px; }
+.dark .kick { color: #FFD45A; }
+.title { font-family: 'Lilita One', Georgia, sans-serif; font-size: 88px; font-weight: 400; line-height: 1.02; letter-spacing: -1px; color: #2A1A0B; }
+.dark .title { color: #FFF4DA; }
+.lead { font-size: 36px; line-height: 1.4; color: #4A3420; }
+.small { font-size: 26px; line-height: 1.35; color: #7A6248; }
+
+/* footer */
+.foot { position: absolute; left: 128px; bottom: 64px; width: 1664px; display: flex; justify-content: space-between; align-items: center; font-size: 24px; font-weight: 700; letter-spacing: 3px; color: #7A6248; }
+.dark .foot { color: #EAD9B5; }
+.foot-l { font-size: 24px; text-transform: uppercase; }
+.pg::after { content: counter(page); }
+
+/* media */
+.gif { border: 5px solid #2A1A0B; border-radius: 28px; box-shadow: 16px 16px 0 #E8772E; object-fit: cover; }
+.dark .gif { border-color: #FFF4DA; box-shadow: 14px 14px 0 #FFD45A; }
+.cap { font-size: 26px; font-weight: 600; color: #7A6248; margin-top: 30px; }
+
+/* shared layout */
+.body { flex: 1; display: flex; align-items: center; gap: 72px; margin-top: 40px; }
+.col { display: flex; flex-direction: column; }
+.row3 { display: flex; gap: 48px; margin-top: 56px; align-items: stretch; }
+.card { flex: 1; background: #FFFBEF; border: 4px solid #2A1A0B; border-radius: 32px; padding: 44px 44px; box-shadow: 12px 12px 0 #2A1A0B; display: flex; flex-direction: column; }
+.card-num { font-family: 'Lilita One', Georgia, sans-serif; font-size: 64px; line-height: 1; color: #C9561A; }
+.card-t { font-family: 'Lilita One', Georgia, sans-serif; font-size: 48px; font-weight: 400; line-height: 1.05; color: #2A1A0B; margin-top: 18px; }
+.card-p { font-size: 30px; line-height: 1.4; color: #4A3420; margin-top: 14px; }
+.pill { font-size: 28px; font-weight: 700; padding: 12px 28px; border-radius: 999px; background: #FFD45A; color: #2A1A0B; }
+
+/* cover + end */
+.bleed { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+.scrim { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: linear-gradient(90deg, rgba(30,18,10,.92) 0%, rgba(30,18,10,.7) 45%, rgba(30,18,10,0) 78%); }
+.cover { justify-content: center; padding: 128px; background: #1E120A; color: #FFF4DA; }
+.cover .kick { color: #FFD45A; }
+.logo { font-family: 'Lilita One', Georgia, sans-serif; font-size: 210px; font-weight: 400; line-height: 1; letter-spacing: -3px; color: #FFD45A; margin-top: 8px; }
+.tag { font-size: 52px; font-weight: 600; line-height: 1.2; color: #FFF4DA; margin-top: 28px; }
+.names { font-size: 30px; font-weight: 500; color: #EAD9B5; margin-top: 56px; letter-spacing: 1px; }
+
+/* team */
+.person { flex: 1; background: #FFFBEF; border: 4px solid #2A1A0B; border-radius: 32px; padding: 56px 40px; box-shadow: 14px 14px 0 #2A1A0B; display: flex; flex-direction: column; align-items: center; }
+.av { width: 200px; height: 200px; border-radius: 50%; border: 5px solid #2A1A0B; display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
+.ini { font-family: 'Lilita One', Georgia, sans-serif; font-size: 84px; color: #2A1A0B; }
+.pname { font-family: 'Lilita One', Georgia, sans-serif; font-size: 56px; font-weight: 400; color: #2A1A0B; margin-top: 36px; }
+.prole { font-size: 26px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #A8461A; margin-top: 12px; }
+.pschool { font-size: 30px; color: #7A6248; margin-top: 8px; }
+
+/* big numbers */
+.numrow { display: flex; align-items: baseline; gap: 28px; }
+.big { font-family: 'Lilita One', Georgia, sans-serif; font-size: 160px; line-height: .95; color: #C9561A; width: 130px; text-align: right; }
+.numlab { font-family: 'Lilita One', Georgia, sans-serif; font-size: 64px; color: #2A1A0B; }
+
+/* how to play */
+.pcard { flex: 1; background: #FFFBEF; border: 4px solid #2A1A0B; border-radius: 28px; padding: 36px 36px; display: flex; flex-direction: column; gap: 18px; }
+.phead { font-size: 26px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: #A8461A; margin-bottom: 6px; }
+.krow { display: flex; align-items: center; gap: 22px; }
+.key { background: #2A1A0B; color: #FFF4DA; font-size: 28px; font-weight: 700; padding: 8px 0; border-radius: 12px; width: 150px; text-align: center; box-shadow: 0 6px 0 #7A6248; }
+.kact { font-size: 30px; color: #2A1A0B; }
+.banner { background: #FFD45A; border: 4px solid #2A1A0B; border-radius: 24px; padding: 20px 32px; font-size: 32px; font-weight: 700; color: #2A1A0B; margin-top: 28px; }
+
+/* audience */
+.hero5 { font-family: 'Lilita One', Georgia, sans-serif; font-size: 300px; line-height: .9; color: #C9561A; letter-spacing: -6px; }
+.feat { display: flex; align-items: center; gap: 32px; padding: 30px 0; border-top: 3px solid #2A1A0B; }
+.chipic { width: 96px; height: 96px; border-radius: 50%; background: #2A1A0B; display: flex; align-items: center; justify-content: center; flex: none; }
+.ic { width: 56px; height: 56px; color: #FFD45A; }
+.feat-t { font-family: 'Lilita One', Georgia, sans-serif; font-size: 44px; font-weight: 400; color: #2A1A0B; }
+.feat-p { font-size: 28px; color: #4A3420; margin-top: 4px; }
+
+/* three ways + sequence */
+.wcol { width: 500px; display: flex; flex-direction: column; }
+.step { display: flex; align-items: center; gap: 18px; margin-top: 40px; }
+.stepn { font-family: 'Lilita One', Georgia, sans-serif; font-size: 40px; color: #2A1A0B; background: #FFD45A; border-radius: 50%; width: 76px; height: 76px; display: flex; align-items: center; justify-content: center; flex: none; }
+.step-t { font-family: 'Lilita One', Georgia, sans-serif; font-size: 44px; font-weight: 400; line-height: 1.05; color: #2A1A0B; }
+.dark .step-t { color: #FFF4DA; }
+.step-p { font-size: 28px; line-height: 1.4; color: #4A3420; margin-top: 14px; }
+.dark .step-p { color: #EAD9B5; }
+.arrow { width: 48px; height: 26px; background: #FFD45A; flex: none; margin-top: 120px; }
+
+/* sound */
+.bar { height: 92px; border: 4px solid #2A1A0B; border-radius: 22px; display: flex; align-items: center; padding: 0 30px; box-sizing: border-box; font-size: 32px; font-weight: 700; color: #2A1A0B; margin-bottom: 18px; }
+.quote { background: #2A1A0B; border-radius: 36px; padding: 52px 52px; display: flex; flex-direction: column; width: 640px; box-sizing: border-box; box-shadow: 16px 16px 0 #F29BB0; }
+.qmark { font-family: 'Lilita One', Georgia, sans-serif; font-size: 160px; line-height: .7; color: #FFD45A; }
+.qtext { font-family: 'Lilita One', Georgia, sans-serif; font-size: 50px; line-height: 1.12; color: #FFF4DA; margin-top: 20px; }
+.qwho { font-size: 26px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: #FFD45A; margin-top: 36px; }
+.qsub { font-size: 26px; color: #EAD9B5; margin-top: 4px; }
+
+/* high concept + sequence video */
+.hc { display: flex; flex-direction: column; gap: 12px; border-top: 4px solid #2A1A0B; padding-top: 22px; }
+.hc-l { align-self: flex-start; font-size: 24px; font-weight: 800; letter-spacing: 4px; padding: 6px 16px; border-radius: 10px; color: #2A1A0B; }
+.hc-t { font-family: 'Lilita One', Georgia, sans-serif; font-size: 40px; line-height: 1.12; color: #2A1A0B; }
+.seqvid { border: 5px solid #FFF4DA; border-radius: 24px; box-shadow: 16px 16px 0 #FFD45A; object-fit: cover; }
+
+/* click-by-click reveals */
+.fragment { opacity: 0; transform: translateX(-60px); transition: opacity .35s ease-out, transform .5s cubic-bezier(.3,1.4,.5,1); }
+.fragment.visible { opacity: 1; transform: translateX(0); }
+
+/* playtests */
+.from { font-family: 'Lilita One', Georgia, sans-serif; font-size: 44px; color: #7A6248; }
+.to { font-family: 'Lilita One', Georgia, sans-serif; font-size: 150px; line-height: 1; color: #C9561A; letter-spacing: -2px; }
+
+/* collab */
+.role { display: flex; align-items: center; gap: 20px; background: #FFFBEF; border: 4px solid #2A1A0B; border-radius: 999px; padding: 14px 34px 14px 14px; }
+.role-dot { width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 3px solid #2A1A0B; flex: none; box-sizing: border-box; }
+.role-i { font-family: 'Lilita One', Georgia, sans-serif; font-size: 30px; color: #2A1A0B; }
+.role-n { font-family: 'Lilita One', Georgia, sans-serif; font-size: 36px; color: #2A1A0B; }
+.role-r { font-size: 26px; color: #4A3420; }
+
+/* learned */
+.hero { background: #FFFBEF; border: 4px solid #2A1A0B; border-radius: 32px; padding: 44px 48px; box-shadow: 14px 14px 0 #E8772E; display: flex; flex-direction: column; width: 1060px; box-sizing: border-box; }
+.hq { font-family: 'Lilita One', Georgia, sans-serif; font-size: 64px; line-height: 1.05; color: #C9561A; }
+.hqa { font-size: 24px; font-weight: 800; letter-spacing: 3px; color: #7A6248; margin-top: 10px; }
+.bfa { display: flex; gap: 28px; align-items: flex-start; margin-top: 30px; }
+.tagb { font-size: 24px; font-weight: 800; letter-spacing: 3px; padding: 6px 0; border-radius: 10px; width: 130px; text-align: center; flex: none; margin-top: 4px; }
+.bfa-p { font-size: 30px; line-height: 1.38; color: #2A1A0B; }
+.side { flex: 1; background: #FBE6B4; border-radius: 28px; padding: 36px 40px; display: flex; flex-direction: column; }
+
+/* 532 WRAPPED */
+.wr { padding: 150px 128px 160px; }
+.wr-ink { background: #1E120A; color: #FFF4DA; }
+.wr-leaf { background: #24452B; color: #FFF4DA; }
+.wr-yel { background: #FFD45A; color: #2A1A0B; }
+.wr-org { background: #E8772E; color: #2A1A0B; }
+.wr-pink { background: #F29BB0; color: #2A1A0B; }
+.segs { position: absolute; left: 128px; top: 60px; width: 1664px; display: flex; gap: 14px; }
+.seg { flex: 1; height: 8px; border-radius: 4px; background: rgba(42,26,11,.22); }
+.seg-on { flex: 1; height: 8px; border-radius: 4px; background: #2A1A0B; }
+.wr-ink .seg, .wr-leaf .seg { background: rgba(255,244,218,.25); }
+.wr-ink .seg-on, .wr-leaf .seg-on { background: #FFF4DA; }
+.wtag { font-size: 26px; font-weight: 800; letter-spacing: 4px; text-transform: uppercase; }
+.wh { font-family: 'Lilita One', Georgia, sans-serif; font-size: 120px; font-weight: 400; line-height: 1; letter-spacing: -2px; margin-top: 12px; }
+.wbig { font-family: 'Lilita One', Georgia, sans-serif; font-size: 260px; line-height: .9; letter-spacing: -6px; }
+.wmid { font-family: 'Lilita One', Georgia, sans-serif; font-size: 120px; line-height: 1; letter-spacing: -2px; }
+.wlab { font-size: 34px; font-weight: 600; line-height: 1.3; }
+.wjoke { font-size: 32px; line-height: 1.4; }
+.wstat { flex: 1; display: flex; flex-direction: column; padding-top: 24px; border-top: 4px solid currentColor; }
+.wr-leaf .wstat { border-top-color: #FFD45A; }
+.grave { flex: 1; border: 4px solid #2A1A0B; border-radius: 120px 120px 28px 28px; padding: 64px 36px 40px; display: flex; flex-direction: column; align-items: center; text-align: center; background: #F6A066; }
+.grave-live { background: #FFF4DA; box-shadow: 14px 14px 0 #2A1A0B; }
+.g-mode { font-size: 26px; font-weight: 800; letter-spacing: 4px; color: #2A1A0B; }
+.g-name { font-family: 'Lilita One', Georgia, sans-serif; font-size: 56px; line-height: 1.05; color: #2A1A0B; margin-top: 14px; }
+.g-rip { font-family: 'Lilita One', Georgia, sans-serif; font-size: 44px; color: #2A1A0B; margin-top: 28px; }
+.g-p { font-size: 28px; color: #2A1A0B; margin-top: 10px; }
+.trow { display: flex; align-items: center; gap: 40px; padding: 18px 0; border-top: 3px solid rgba(42,26,11,.35); }
+.trank { font-family: 'Lilita One', Georgia, sans-serif; font-size: 64px; width: 70px; color: #2A1A0B; }
+.tval { font-family: 'Lilita One', Georgia, sans-serif; font-size: 64px; line-height: 1; color: #2A1A0B; width: 330px; }
+.tlab { font-size: 34px; font-weight: 600; color: #2A1A0B; }
+.trait { font-size: 32px; font-weight: 700; padding: 14px 32px; border-radius: 999px; border: 3px solid #F29BB0; color: #FFF4DA; }
+.blob { position: absolute; border-radius: 50%; }
+
+/* class wrapped */
+.ggrid { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 28px; margin-top: 44px; }
+.gcard { border: 4px solid #2A1A0B; border-radius: 26px; padding: 26px 28px; display: flex; flex-direction: column; box-shadow: 10px 10px 0 #2A1A0B; }
+.g-t { font-family: 'Lilita One', Georgia, sans-serif; font-size: 40px; font-weight: 400; line-height: 1.05; color: #2A1A0B; }
+.g-g { font-size: 24px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: #2A1A0B; margin-top: 10px; }
+.g-h { font-size: 26px; line-height: 1.3; color: #2A1A0B; margin-top: 8px; }
+.ctrl { flex: 1; background: #FFF4DA; border-radius: 32px; padding: 40px 40px; display: flex; flex-direction: column; box-shadow: 14px 14px 0 #FFD45A; }
+.ctrl-n { font-family: 'Lilita One', Georgia, sans-serif; font-size: 120px; line-height: 1; color: #24452B; }
+.ctrl-t { font-family: 'Lilita One', Georgia, sans-serif; font-size: 52px; line-height: 1.05; color: #2A1A0B; margin-top: 6px; }
+.ctrl-p { font-size: 28px; line-height: 1.35; color: #4A3420; margin-top: 14px; }
+.cast { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 40px; margin-top: 44px; }
+.castrow { display: flex; align-items: center; gap: 24px; border-bottom: 3px solid rgba(42,26,11,.3); padding-bottom: 14px; }
+.cast-n { font-family: 'Lilita One', Georgia, sans-serif; font-size: 48px; width: 60px; color: #C9561A; flex: none; }
+.cast-t { font-family: 'Lilita One', Georgia, sans-serif; font-size: 44px; line-height: 1.05; color: #2A1A0B; }
+.cast-s { font-size: 24px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #6B3A10; margin-top: 4px; }
+
+/* friends */
+.fr { align-items: center; justify-content: center; text-align: center; padding: 128px; }
+.fr-a { font-family: 'Lilita One', Georgia, sans-serif; font-size: 72px; color: #4A3420; }
+.strikes { display: flex; gap: 56px; justify-content: center; margin-top: 26px; }
+.sw { position: relative; }
+.sw-t { font-family: 'Lilita One', Georgia, sans-serif; font-size: 60px; color: #7A6248; white-space: nowrap; }
+.sw-bar { position: absolute; left: -10px; top: 34px; height: 9px; border-radius: 5px; background: #C9561A; transform: rotate(-4deg); }
+.flower { font-family: 'Lilita One', Georgia, sans-serif; font-size: 220px; line-height: 1; color: #C9561A; letter-spacing: -4px; margin-top: 18px; }
+.fr-b { font-family: 'Lilita One', Georgia, sans-serif; font-size: 72px; color: #2A1A0B; margin-top: 14px; }
+
+/* thanks */
+.ty { font-family: 'Lilita One', Georgia, sans-serif; font-size: 150px; font-weight: 400; line-height: 1; letter-spacing: -3px; color: #2A1A0B; }
+.ty-p { font-size: 40px; line-height: 1.4; color: #2A1A0B; margin-top: 36px; }
+.ty-q { font-size: 30px; line-height: 1.4; color: #2A1A0B; background: #FFF4DA; border: 4px solid #2A1A0B; border-radius: 24px; padding: 22px 30px; margin-top: 44px; }
+.polar { background: #FFFBEF; border: 4px solid #2A1A0B; padding: 22px 22px 26px; transform: rotate(3deg); box-shadow: 14px 14px 0 #2A1A0B; display: flex; flex-direction: column; }
+.polar-c { font-family: 'Lilita One', Georgia, sans-serif; font-size: 34px; color: #2A1A0B; margin-top: 18px; text-align: center; }
+.conf { position: absolute; }
+.cohort-h { font-family: 'Lilita One', Georgia, sans-serif; font-size: 128px; font-weight: 400; line-height: 1.02; letter-spacing: -2px; color: #FFF4DA; }
+.cohort-p { font-size: 42px; line-height: 1.4; color: #FFD45A; margin-top: 40px; font-weight: 600; }

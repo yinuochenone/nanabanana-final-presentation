@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NaNaBaNaNa — CTIN-532 Final</title>
+<meta name="description" content="NaNaBaNaNa: a two-player co-op physics game about a banana peel in love. CTIN-532 final presentation, USC Games, Fall 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Outfit:wght@300..800&display=swap">
+<link rel="stylesheet" href="deck.css"><link rel="stylesheet" href="web.css">
+</head><body>
+<div id="start"><div class="t">NaNaBaNaNa</div><div class="s">CTIN-532 Final Presentation · Albert He · Yinuo Chen · Claire Mayfield</div>
+<div class="go">CLICK TO START · SOUND ON</div>
+<div class="k">→ / Space / click: next · ←: back · F: fullscreen · M: mute · N: speaker notes · P: save as PDF</div></div>
+<div id="stage">
+<section id="cover" class="cover" data-transition="fade">
+<img class="bleed" src="assets/cover.jpg" alt="The apartment at golden hour, with the flower in the balcony window">
+<div class="scrim"></div>
+<p class="kick a">CTIN-532 · Final presentation · Fall 2026</p>
+<h1 class="logo a" style="--i:1">NaNaBaNaNa</h1>
+<p class="tag a" style="--i:2">Two players. One banana peel.<br>One last crawl for love.</p>
+<p class="names a" style="--i:3">Albert He · Yinuo Chen · Claire Mayfield (Berklee)</p>
+<aside>YINUO · 0:20
+Hi everyone! I’m Yinuo Chen, this is Albert He, and this is NaNaBaNaNa.</aside>
+</section>
+
+<section id="team">
+<h2 class="title a">The Team</h2>
+<div class="row3" style="margin-top:64px">
+<div class="person a" style="--i:2"><div class="av" style="background:#FFD45A"><p class="ini">AH</p></div><h3 class="pname">Albert He</h3><p class="prole">Co-director · Engine</p><p class="pschool">USC Games</p></div>
+<div class="person a" style="--i:3"><div class="av" style="background:#F29BB0"><p class="ini">YC</p></div><h3 class="pname">Yinuo Chen</h3><p class="prole">Co-director · Art</p><p class="pschool">USC Games</p></div>
+<div class="person a" style="--i:4"><div class="av" style="background:#9CC57E"><p class="ini">CM</p></div><h3 class="pname">Claire Mayfield</h3><p class="prole">Music &amp; sound</p><p class="pschool">Berklee College of Music</p></div>
+</div>
+<div class="foot"><p class="foot-l">NaNaBaNaNa</p><div class="pg"></div></div>
+<aside>YINUO · 0:30
+We’re a team of three. Albert and I co-directed the game at USC Games, and Claire Mayfield from Berklee College of Music made our audio. [If Claire isn’t here:] She couldn’t join us today, but she’s a full member of this team.</aside>
+</section>
+
+<section id="game">
+<h2 class="title a">High Concept</h2>
+<div class="body" style="gap:64px;align-items:flex-start;margin-top:56px">
+<div class="col" style="flex:1;gap:30px">
+<div class="hc a" style="--i:1"><p class="hc-l" style="background:#FFD45A">GENRE</p><p class="hc-t">A hilarious, sometimes dark, two-player co-op physics puzzle-platformer.</p></div>
+<div class="hc a" style="--i:2"><p class="hc-l" style="background:#F29BB0">CORE MECHANIC</p><p class="hc-t">Two players share one banana peel’s four legs. Time your moves together to crawl, swing, climb, stretch and launch.</p></div>
+<div class="hc a" style="--i:3"><p class="hc-l" style="background:#9CC57E">OBJECTIVE</p><p class="hc-t">Escape the apartment and reach the flower on the balcony, so the banana can nourish the soil it loves.</p></div>
+</div>
+<div class="col a" style="--i:2">
+<img class="gif" src="assets/concept.gif" alt="The banana leaping onto the dining table" style="width:760px;height:428px">
+<p class="cap">Leaping to the dining table</p>
+</div>
+</div>
+<div class="foot"><p class="foot-l">NaNaBaNaNa</p><div class="pg"></div></div>
+<aside>ALBERT · 0:40
+NaNaBaNaNa is a hilarious, sometimes dark, two-player co-op physics puzzle-platformer. The core mechanic: two players share one banana peel’s four legs, and you have to time your moves together to crawl, swing, climb, stretch and launch. The objective: escape the apartment and reach the flower on the balcony, so the banana can nourish the soil it loves.</aside>
+</section>
+
+<section id="story" class="paper2">
+<h2 class="title a">The Story</h2>
+<div class="body">
+<div class="col" style="width:620px">
+<p class="lead a" style="--i:2">It fell for a flower on the balcony. With its last strength, it crawls across the apartment to give its body to the flower.</p>
+<p class="pill a" style="--i:3;margin-top:40px;align-self:flex-start;background:#F29BB0">A little sad. A little silly.</p>
+</div>
+<img class="gif a" style="--i:2;width:960px;height:540px" src="assets/story.gif" alt="The banana climbing toward the flower pot on the balcony">
+</div>
+<div class="foot"><p class="foot-l">NaNaBaNaNa</p><div class="pg"></div></div>
+<aside>ALBERT · 0:40
+A rotting banana peel has fallen in love with a flower on the balcony. With its last strength, it crawls across the apartment to give its body to the flower. It’s a little sad and a little silly, and that’s the tone we wanted.</aside>
+</section>
+
+<section id="howto">
+<h2 class="title a">How to Play</h2>
+<div class="body" style="gap:64px">
+<img class="gif a" style="--i:2;width:600px;height:519px" src="assets/howto.gif" alt="Two players on one keyboard moving the banana’s legs">
+<div class="col" style="flex:1">
+<div style="display:flex;gap:32px">
+<div class="pcard a" style="--i:3">
+<p class="phead">Player 1 · left hand</p>
+<div class="krow"><p class="key">WASD</p><p class="kact">move leg</p></div>
+<div class="krow"><p class="key">L-Shift</p><p class="kact">switch leg</p></div>
+<div class="krow"><p class="key">L-Ctrl</p><p class="kact">jump</p></div>
+<div class="krow"><p class="key">L-Alt</p><p class="kact">grab</p></div>
+</div>
+<div class="pcard a" style="--i:4">
+<p class="phead">Player 2 · right hand</p>
+<div class="krow"><p class="key">Arrows</p><p class="kact">move leg</p></div>
+<div class="krow"><p class="key">R-Shift</p><p class="kact">switch leg</p></div>
+<div class="krow"><p class="key">R-Ctrl</p><p class="kact">jump</p></div>
+<div class="krow"><p class="key">R-Alt</p><p class="kact">grab</p></div>
+</div>
+</div>
+<p class="banner a" style="--i:5">Jump together for a full jump. Alone, you get half.</p>
+</div>
+</div>
+<div class="foot"><p class="foot-l">NaNaBaNaNa</p><div class="pg"></div></div>
+<aside>ALBERT · 0:40
+Player 1 takes the left side of the keyboard: WASD moves a leg, Left Shift switches legs, Left Ctrl jumps, Left Alt grabs. Player 2 mirrors it on the right. The catch: a full jump only happens when you both press at the same moment.</aside>
+</section>
+
+<section id="audience">
+<h2 class="title a">Who It’s For</h2>
+<div class="body" style="gap:96px">
+<div class="col a" style="--i:2;width:640px">
+<p class="hero5">5/5</p>
+<p class="lead" style="margin-top:20px">Gameplay rating from every Playtest 2 tester who likes this kind of game</p>
+</div>
+<div class="col" style="flex:1">
+<div class="feat a" style="--i:3"><div class="chipic"><svg class="xi ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div class="col"><h3 class="feat-t">One keyboard</h3><p class="feat-p">No controllers needed. Sit side by side.</p></div></div>
+<div class="feat a" style="--i:4"><div class="chipic"><svg class="xi ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><div class="col"><h3 class="feat-t">Physics comedy</h3><p class="feat-p">Falling over together is part of the fun.</p></div></div>
+<div class="feat a" style="--i:5;border-bottom:3px solid #2A1A0B"><div class="chipic"><svg class="xi ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><div class="col"><h3 class="feat-t">For fans of</h3><p class="feat-p">Heave Ho and Bread &amp; Fred</p></div></div>
+</div>
+</div>
+<div class="foot"><p class="foot-l">NaNaBaNaNa</p><div class="pg"></div></div>
+<aside>YINUO · 0:40
+We made this for pairs of friends who love couch co-op physics games like Heave Ho and Bread &amp; Fred. Falling over together is part of the fun. In our second playtest, the four testers who said this is a type of game they like all rated the gameplay 5 out of 5.</aside>
+</section>
+
+<section id="ways">
+<h2 class="title a">What Makes It Different</h2>
+<div style="display:flex;justify-content:space-between;margin-top:64px">
+<div class="wcol a" style="--i:2">
+<img class="gif" src="assets/steps.gif" alt="Two players stepping the banana’s legs" style="width:500px;height:281px">
+<div class="step"><p class="stepn">01</p><h3 class="step-t">Every step takes two</h3></div>
+<p class="step-p">Each player owns two legs.</p>
+</div>
+<div class="wcol a" style="--i:3">
+<img class="gif" src="assets/jump.gif" alt="The banana making a full jump" style="width:500px;height:281px">
+<div class="step"><p class="stepn">02</p><h3 class="step-t">Jump together</h3></div>
+<p class="step-p">Same moment: full jump. Alone: half.</p>
+</div>
+<div class="wcol a" style="--i:4">
+<img class="gif" src="assets/goo.gif" alt="A leg grabbing a berry with sticky goo" style="width:500px;height:281px">
+<div class="step"><p class="stepn">03</p><h3 class="step-t">Sticky goo</h3></div>
+<p class="step-p">Legs grab, carry and throw things.</p>
+</div>
+</div>
+<div class="foot"><p class="foot-l">NaNaBaNaNa</p><div class="pg"></div></div>
+<aside>YINUO · 0:40
+Three things make it different. Every step takes two, because each player owns two legs. You jump together, or you only get half a jump. And sticky goo lets legs grab, carry and throw things.</aside>
+</section>
+
+<section id="sound">
+<h2 class="title a">Sound and Music</h2>
+<div class="body" style="gap:80px">
+<div class="col" style="flex:1">
+<p class="bar fragment" data-layer="kitchen" style="width:420px;background:#FFD45A">Kitchen</p>
+<p class="bar fragment" data-layer="livingroom" style="width:600px;background:#F6A066">+ Living room</p>
+<p class="bar fragment" data-layer="balcony" style="width:780px;background:#9CC57E">+ Balcony</p>
+<p class="bar fragment" data-layer="flower" style="width:900px;background:#F29BB0">Flower ending</p>
+<p class="lead a" style="--i:2;margin-top:22px;font-size:32px">Each area adds a layer, in time with the beat.<br>A sound for every action: goo, steps, jumps, flags.</p>
+</div>
+<div class="quote a" style="--i:3">
+<p class="qmark">“</p>
+<p class="qtext">I had all of the materials that I needed to get my work done.</p>
+<p class="qwho">Claire Mayfield</p>
+<p class="qsub">Audio, Berklee College of Music</p>
+</div>
+</div>
+<div class="foot"><p class="foot-l">NaNaBaNaNa</p><div class="pg"></div></div>
+<aside>YINUO · 0:50 (or Claire, if she’s here)
+Claire’s audio is a big part of how the game feels. [Click] In the kitchen you hear the first layer. [Click] When you reach the living room, a new layer fades in on the beat. [Click] On the balcony, another one joins, so the music grows as you climb. [Click] And at the flower, it all resolves into the ending theme. Every action also has its own sound, from goo pops to the flag that rises at each checkpoint.
+Read Claire’s quote, or invite Claire to read it.</aside>
+</section>
+
+<section id="sequence" class="dark">
+<h2 class="title a">Gameplay Sequence</h2>
+<div style="flex:1;display:flex;justify-content:center;align-items:center;margin-top:28px">
+<video class="seqvid a" style="--i:1;width:1200px;height:675px" src="assets/sequence_40s.mp4" poster="assets/sequence_cover.jpg" preload="auto" playsinline aria-label="40-second gameplay video: the cupboard, the counter, passing the obstacle shelf, feeding the robot, the climb to the balcony, and the flower"></video>
+</div>
+<div class="foot"><p class="foot-l">NaNaBaNaNa</p><div class="pg"></div></div>
+<aside>ALBERT · 0:50
+Here’s the whole game in forty seconds. [Click to play] You climb out of the kitchen cupboard, up the counter, past the obstacle shelf, feed the robot vacuum with sticky goo, climb to the balcony, and reach the flower. Listen for the music: a new layer joins in each area.</aside>
+</section>
+
+<section id="playtests">
+<h2 class="title a">Playtesting</h2>
+<div class="row3" style="margin-top:64px">
+<div class="card a" style="--i:1"><p class="from">Playtest 1: 1.75</p><p class="to pop" data-from="1.75" style="--i:6">3.29</p><h3 class="card-t">Easy controls</h3><p class="card-p">“The controls were easy to use,” out of 5, in Playtest 2</p></div>
+<div class="card a" style="--i:2"><p class="from">Playtest 1: 3.63</p><p class="to pop" data-from="3.63" style="--i:9">4.57</p><h3 class="card-t">Enjoyable play</h3><p class="card-p">“Gameplay was enjoyable,” out of 5, in Playtest 2</p></div>
+<div class="card a" style="--i:3;background:#FFD45A"><p class="from" style="color:#4A3420">Playtest 1: 21</p><p class="to pop" data-from="21" style="--i:12;color:#2A1A0B">3</p><h3 class="card-t">Kitchen deaths</h3><p class="card-p">After we reworked the first climb</p></div>
+</div>
+<p class="small a" style="--i:4;margin-top:40px">Playtest 1: 8 players on 10/30. Playtest 2: 7 players on 11/13. Different players each time.</p>
+<div class="foot"><p class="foot-l">NaNaBaNaNa</p><div class="pg"></div></div>
+<aside>ALBERT · 0:45
+Playtesting shaped the game. From our first playtest to our second, “the controls were easy to use” rose from 1.75 to 3.29 out of 5, and “gameplay was enjoyable” rose from 3.63 to 4.57. After we reworked the first climb, kitchen deaths fell from 21 to 3, and every group cleared the kitchen.</aside>
+</section>
+
+<section id="collab">
+<h2 class="title a">Collaboration</h2>
+<div style="display:flex;gap:28px;margin-top:48px">
+<div class="role a" style="--i:2"><div class="role-dot" style="background:#F29BB0"><p class="role-i">Y</p></div><div class="col"><p class="role-n">Yinuo</p><p class="role-r">Creative direction &amp; art</p></div></div>
+<div class="role a" style="--i:3"><div class="role-dot" style="background:#FFD45A"><p class="role-i">A</p></div><div class="col"><p class="role-n">Albert</p><p class="role-r">Engine &amp; implementation</p></div></div>
+<div class="role a" style="--i:4"><div class="role-dot" style="background:#9CC57E"><p class="role-i">C</p></div><div class="col"><p class="role-n">Claire</p><p class="role-r">Music &amp; sound</p></div></div>
+</div>
+<div class="row3" style="margin-top:56px">
+<div class="card a" style="--i:5"><svg class="xi " viewBox="0 0 24 24" aria-hidden="true" style="width:72px;height:72px;color:#5E8C3F"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg><h3 class="card-t">Clear roles</h3><p class="card-p">Everyone knew what they owned, from the first idea to the final build.</p></div>
+<div class="card a" style="--i:6"><svg class="xi " viewBox="0 0 24 24" aria-hidden="true" style="width:72px;height:72px;color:#C9561A"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><h3 class="card-t">Always in touch</h3><p class="card-p">Quick, constant check-ins kept art, code and audio in step.</p></div>
+<div class="card a" style="--i:7;background:#FBE6B4"><svg class="xi " viewBox="0 0 24 24" aria-hidden="true" style="width:72px;height:72px;color:#A8461A"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg><h3 class="card-t">Reflection</h3><p class="card-p">Our schedules were packed. Changes sometimes landed before the other person knew about them.</p></div>
+</div>
+<div class="foot"><p class="foot-l">NaNaBaNaNa</p><div class="pg"></div></div>
+<aside>YINUO · 0:50
+Our collaboration was smooth from the first idea to the final build. Roles were clear: I led creative direction and art, Albert built everything in the engine, and Claire made the music and sound. We kept in touch all the time, so art, code and audio stayed in step. One thing to improve: this semester both of our schedules were packed, and sometimes a change landed before the other person knew about it.</aside>
+</section>
+
+<section id="learned">
+<h2 class="title a">What We Learned</h2>
+<div style="display:flex;gap:48px;margin-top:44px;align-items:stretch">
+<div class="hero a" style="--i:2">
+<p class="card-num" style="font-size:52px">01</p>
+<h3 class="card-t" style="font-size:42px;margin-top:8px;margin-bottom:22px">Even a rage game needs consistent rules</h3>
+<p class="hq">“Feels really unpredictable.”</p>
+<p class="hqa">A PLAYTEST 1 TESTER</p>
+<div class="bfa"><p class="tagb" style="background:#2A1A0B;color:#FFF4DA">BEFORE</p><p class="bfa-p">Steps felt random. Pairs guessed instead of walking: 19 → 74 leg switches a minute on the first ramp.</p></div>
+<div class="bfa"><p class="tagb" style="background:#FFD45A;color:#2A1A0B">FIX</p><p class="bfa-p">We tightened the rules so every step moves the same way, and players can see how far a leg will reach.</p></div>
+<div class="bfa"><p class="tagb" style="background:#5E8C3F;color:#FFF4DA">AFTER</p><p class="bfa-p">“The controls were easy to use” rose from 1.75 to 3.29. The chaos stayed fun because it felt fair.</p></div>
+</div>
+<div class="col" style="flex:1;gap:32px">
+<div class="side a" style="--i:3"><p class="card-num" style="font-size:52px">02</p><h3 class="card-t" style="font-size:42px;margin-top:8px">Show, don’t tell</h3><p class="card-p" style="font-size:28px">Players skip text. Leg rings and arrows taught the controls better than signs.</p></div>
+<div class="side a" style="--i:4"><p class="card-num" style="font-size:52px">03</p><h3 class="card-t" style="font-size:42px;margin-top:8px">Failing together is fun</h3><p class="card-p" style="font-size:28px">Falling is funny when you both see why it happened.</p></div>
+</div>
+</div>
+<div class="foot"><p class="foot-l">NaNaBaNaNa</p><div class="pg"></div></div>
+<aside>ALBERT · 0:50
+Our biggest lesson: even a rage game needs consistent rules. In our first playtest, testers told us the game “feels really unpredictable.” Steps felt random, so players guessed instead of walked: one pair went from 19 to 74 leg switches a minute on the first ramp. So we tightened the rules: every step moves the same way, and you can see how far a leg will reach. In the next playtest, “the controls were easy to use” rose from 1.75 to 3.29. The game is still hard and still chaotic, but now the chaos feels fair, so falling is funny instead of frustrating.
+Two smaller lessons: show, don’t tell, because players skip text, and failing together is fun when you both see why it happened.</aside>
+</section>
+
+<section id="next" class="paper2">
+<h2 class="title a">Future Plans</h2>
+<div class="row3" style="margin-top:72px">
+<div class="card a" style="--i:2"><p class="card-num" style="font-size:96px">01</p><h3 class="card-t">Polish</h3><p class="card-p">Smooth the movement, camera and ending until every moment feels finished.</p></div>
+<div class="card a" style="--i:3"><p class="card-num" style="font-size:96px">02</p><h3 class="card-t">Act on the last playtest</h3><p class="card-p">Start the flower’s story in the first room, linger on the bloom, retune checkpoints.</p></div>
+<div class="card a" style="--i:4;background:#FFD45A"><p class="card-num" style="font-size:96px;color:#2A1A0B">03</p><h3 class="card-t">Publish</h3><p class="card-p">Put NaNaBaNaNa on our portfolios for anyone to play.</p></div>
+</div>
+<div class="foot"><p class="foot-l">NaNaBaNaNa</p><div class="pg"></div></div>
+<aside>YINUO · 0:35
+Next, we’ll polish the game, then act on our last playtest: start the flower’s story in the first room, linger on the bloom at the end, and retune the checkpoints. Then we’ll publish NaNaBaNaNa on our portfolios.</aside>
+</section>
+
+<section id="c-intro" class="wr wr-ink" style="justify-content:center">
+<x-shape class="conf f" kind="ellipse" style="--i:1;left:1340px;top:110px;width:440px;height:440px;background:#5E8C3F"></x-shape>
+<x-shape class="conf f" kind="ellipse" style="--i:2;left:1180px;top:430px;width:240px;height:240px;background:#F29BB0"></x-shape>
+<x-shape class="conf f" kind="diamond" style="--i:3;left:1620px;top:560px;width:150px;height:150px;background:#FFD45A"></x-shape>
+<div class="segs"><div class="seg-on"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div></div>
+<p class="wtag a" style="color:#FFD45A">CTIN-532 · Fall 2026 · Everyone in this room</p>
+<h1 class="wbig a" style="--i:1;font-size:170px;color:#FFF4DA;margin-top:20px">532 2026<br><span style="color:#F29BB0">Wrapped</span></h1>
+<div style="display:flex;gap:40px;margin-top:64px;width:1500px">
+<div class="wstat pop" style="--i:2;border-top-color:#FFD45A"><p class="wmid n" style="color:#FFD45A;font-size:110px">8</p><p class="wlab" style="color:#EAD9B5">games</p></div>
+<div class="wstat pop" style="--i:3;border-top-color:#FFD45A"><p class="wmid n" style="color:#FFD45A;font-size:110px">16</p><p class="wlab" style="color:#EAD9B5">developers</p></div>
+<div class="wstat pop" style="--i:4;border-top-color:#FFD45A"><p class="wmid n" style="color:#FFD45A;font-size:110px">14</p><p class="wlab" style="color:#EAD9B5">Berklee collaborators</p></div>
+<div class="wstat pop" style="--i:5;border-top-color:#FFD45A"><p class="wmid n" style="color:#FFD45A;font-size:110px">2</p><p class="wlab" style="color:#EAD9B5">coasts, 3 hours apart</p></div>
+</div>
+<div class="foot" style="color:#EAD9B5"><p class="foot-l">532 2026 Wrapped</p><div class="pg"></div></div>
+<aside>YINUO · 0:15
+Before we go, one more thing. Every good year deserves a Wrapped, so here’s one for this whole class: eight games, sixteen developers, fourteen collaborators from Berklee, on two coasts three hours apart.</aside>
+</section>
+
+<section id="c-genres" class="wr" style="background:#FFF4DA">
+<div class="segs"><div class="seg-on"></div><div class="seg-on"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div></div>
+<p class="wtag a" style="color:#A8461A">Your top genres</p>
+<h2 class="wh a" style="--i:1;color:#2A1A0B;font-size:92px">8 games. 8 genres. 0 repeats.</h2>
+<div class="ggrid">
+<div class="gcard a" style="--i:2;background:#FFD45A"><h3 class="g-t">The Grand Illusion</h3><p class="g-g">Puzzle</p><p class="g-h">Make the moon disappear.</p></div>
+<div class="gcard a" style="--i:2;background:#F29BB0"><h3 class="g-t">Ballad of the Aptera</h3><p class="g-g">Alt-controller</p><p class="g-h">Pluck a real lyre to protect two lovers.</p></div>
+<div class="gcard a" style="--i:3;background:#9CC57E"><h3 class="g-t">Till Next Time</h3><p class="g-g">Slice of life</p><p class="g-h">Wash hair in a 2005 salon.</p></div>
+<div class="gcard a" style="--i:3;background:#F6A066"><h3 class="g-t">Drunk Fighters</h3><p class="g-g">Auto-battler</p><p class="g-h">A brawl on a disco floor.</p></div>
+<div class="gcard a" style="--i:4;background:#EAD9B5"><h3 class="g-t">Eyes in the Glass</h3><p class="g-g">Horror</p><p class="g-h">Whatever you do, don’t get seen.</p></div>
+<div class="gcard a" style="--i:4;background:#FFD45A"><h3 class="g-t">Cat-Tastrophe!</h3><p class="g-g">Webcam gestures</p><p class="g-h">Catch mice with your actual mouth.</p></div>
+<div class="gcard a" style="--i:5;background:#F29BB0"><h3 class="g-t">Project Braindance</h3><p class="g-g">Sci-fi point &amp; click</p><p class="g-h">Erase painful memories. Mind the cost.</p></div>
+<div class="gcard a" style="--i:5;background:#9CC57E"><h3 class="g-t">NaNaBaNaNa</h3><p class="g-g">Co-op physics</p><p class="g-h">Two players, one banana peel.</p></div>
+</div>
+<div class="foot"><p class="foot-l">532 2026 Wrapped</p><div class="pg"></div></div>
+<aside>ALBERT · 0:25
+Your top genres: there aren’t any, because nobody made the same kind of game. A puzzle game where you make the moon disappear. A lyre you actually pluck. A hair salon in 2005. A disco brawl. A horror game about being seen. A cat game you play with your face. Memory editing. And a banana.</aside>
+</section>
+
+<section id="c-controllers" class="wr wr-leaf">
+<div class="segs"><div class="seg-on"></div><div class="seg-on"></div><div class="seg-on"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div></div>
+<p class="wtag a" style="color:#FFD45A">Your top controllers</p>
+<h2 class="wh a" style="--i:1;color:#FFF4DA">Who needs a gamepad?</h2>
+<div style="display:flex;gap:44px;margin-top:56px">
+<div class="ctrl pop" style="--i:2"><p class="ctrl-n">1</p><h3 class="ctrl-t">Greek lyre</h3><p class="ctrl-p">Built as a real controller for <b>Ballad of the Aptera</b>.</p></div>
+<div class="ctrl pop" style="--i:3"><p class="ctrl-n">1</p><h3 class="ctrl-t">Webcam</h3><p class="ctrl-p">In <b>Cat-Tastrophe!</b> you bite with your actual mouth.</p></div>
+<div class="ctrl pop" style="--i:4"><p class="ctrl-n">1</p><h3 class="ctrl-t">Keyboard, 2 players</h3><p class="ctrl-p">In <b>NaNaBaNaNa</b>, four hands share one keyboard.</p></div>
+</div>
+<p class="wjoke a" style="--i:5;margin-top:44px;color:#FFF4DA">Biggest plot twist: in Week 3, a spell-casting gesture game turned into a cat.</p>
+<div class="foot" style="color:#EAD9B5"><p class="foot-l">532 2026 Wrapped</p><div class="pg"></div></div>
+<aside>YINUO · 0:20
+Your top controllers: who needs a gamepad? This class built a Greek lyre you actually play, a webcam game where you bite with your real mouth, and one keyboard shared by four hands. And the biggest plot twist of the semester: in week three, a spell-casting gesture game turned into a cat.</aside>
+</section>
+
+<section id="c-feelings" class="wr wr-pink">
+<div class="segs"><div class="seg-on"></div><div class="seg-on"></div><div class="seg-on"></div><div class="seg-on"></div><div class="seg"></div><div class="seg"></div></div>
+<p class="wtag a" style="color:#2A1A0B">Your top feelings, from 8 Project Goals docs</p>
+<h2 class="wh a" style="--i:1;color:#2A1A0B;font-size:104px">Joyful, curious, a little sad</h2>
+<div class="col" style="margin-top:40px">
+<div class="trow a" style="--i:2"><p class="trank">1</p><p class="tval" style="width:400px">Joy</p><p class="tlab">4 games</p></div>
+<div class="trow a" style="--i:3"><p class="trank">2</p><p class="tval" style="width:400px">Curiosity</p><p class="tlab">3 games</p></div>
+<div class="trow a" style="--i:4"><p class="trank">3</p><p class="tval" style="width:400px">Bittersweet</p><p class="tlab">2 games</p></div>
+<div class="trow a" style="--i:5;border-bottom:3px solid rgba(42,26,11,.35)"><p class="trank">4</p><p class="tval" style="width:400px">Pensive</p><p class="tlab">2 games</p></div>
+</div>
+<p class="wjoke a" style="--i:6;margin-top:36px">Most feelings in one game: <b>Project Braindance</b>, with 6. Love stories: 2, and one of them stars a banana.</p>
+<div class="foot" style="color:#2A1A0B"><p class="foot-l">532 2026 Wrapped</p><div class="pg"></div></div>
+<aside>ALBERT · 0:20
+We counted the experience goals in all eight Project Goals docs. Your top feeling is joy, in four games. Then curiosity, in three. Then bittersweet and pensive, two each. So the class mood is: joyful, curious, a little sad. Project Braindance wanted players to feel six different things. And there are two love stories this semester. One of them stars a banana.</aside>
+</section>
+
+<section id="c-cast" class="wr wr-yel">
+<div class="segs"><div class="seg-on"></div><div class="seg-on"></div><div class="seg-on"></div><div class="seg-on"></div><div class="seg-on"></div><div class="seg"></div></div>
+<p class="wtag a" style="color:#7A3A12">Your top characters</p>
+<h2 class="wh a" style="--i:1;color:#2A1A0B">This semester’s cast</h2>
+<div class="cast">
+<div class="castrow a" style="--i:2"><p class="cast-n">1</p><div class="col"><p class="cast-t">An aspiring magician</p><p class="cast-s">The Grand Illusion</p></div></div>
+<div class="castrow a" style="--i:2"><p class="cast-n">2</p><div class="col"><p class="cast-t">Two lovers vs. an angry god</p><p class="cast-s">Ballad of the Aptera</p></div></div>
+<div class="castrow a" style="--i:3"><p class="cast-n">3</p><div class="col"><p class="cast-t">A hair-salon worker, 2005</p><p class="cast-s">Till Next Time</p></div></div>
+<div class="castrow a" style="--i:3"><p class="cast-n">4</p><div class="col"><p class="cast-t">Drunk disco brawlers</p><p class="cast-s">Drunk Fighters</p></div></div>
+<div class="castrow a" style="--i:4"><p class="cast-n">5</p><div class="col"><p class="cast-t">Someone being watched</p><p class="cast-s">Eyes in the Glass</p></div></div>
+<div class="castrow a" style="--i:4"><p class="cast-n">6</p><div class="col"><p class="cast-t">A restless house cat</p><p class="cast-s">Cat-Tastrophe!</p></div></div>
+<div class="castrow a" style="--i:5"><p class="cast-n">7</p><div class="col"><p class="cast-t">A memory editor</p><p class="cast-s">Project Braindance</p></div></div>
+<div class="castrow a" style="--i:5"><p class="cast-n">8</p><div class="col"><p class="cast-t">A banana peel in love</p><p class="cast-s">NaNaBaNaNa</p></div></div>
+</div>
+<div class="foot" style="color:#4A3420"><p class="foot-l">532 2026 Wrapped</p><div class="pg"></div></div>
+<aside>YINUO · 0:20
+And your top characters. A magician, two lovers up against an angry god, a hair-salon worker in 2005, a crowd of drunk disco brawlers, someone who can’t stop being watched, a house cat, a memory editor, and a banana peel in love. Honestly, that’s a great cast.</aside>
+</section>
+
+<section id="c-time" class="wr wr-org">
+<div class="segs"><div class="seg-on"></div><div class="seg-on"></div><div class="seg-on"></div><div class="seg-on"></div><div class="seg-on"></div><div class="seg-on"></div></div>
+<p class="wtag a" style="color:#2A1A0B">Your time together</p>
+<h2 class="wh a" style="--i:1;color:#2A1A0B">Fall 2026, on repeat</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:40px 72px;margin-top:56px">
+<div class="wstat pop" style="--i:2;color:#2A1A0B"><p class="wmid n">63</p><p class="wlab">hours in SCI L114, over 27 class sessions</p></div>
+<div class="wstat pop" style="--i:3;color:#2A1A0B"><p class="wmid n">27</p><p class="wlab">assignments (plus 1 final)</p></div>
+<div class="wstat pop" style="--i:4;color:#2A1A0B"><p class="wmid n">4</p><p class="wlab">milestones: Vertical slice, Alpha, Beta, Release Candidate</p></div>
+<div class="wstat pop" style="--i:5;color:#2A1A0B"><p class="wmid">0</p><p class="wlab">hours of crunch approved. We had a whole lecture on it.</p></div>
+</div>
+<div class="foot" style="color:#2A1A0B"><p class="foot-l">532 2026 Wrapped</p><div class="pg"></div></div>
+<aside>ALBERT · 0:20
+And our time together: 63 hours in this room, over 27 class sessions. 27 assignments, plus the final. Four milestones: vertical slice, alpha, beta and release candidate. And zero hours of crunch approved. We had a whole lecture on it.</aside>
+</section>
+
+<section id="thanks-richard" style="background:#FFD45A">
+<div style="display:flex;gap:96px;align-items:center;flex:1">
+<div class="col" style="flex:1">
+<p class="kick a" style="color:#7A3A12">A thank-you</p>
+<h2 class="ty a" style="--i:1">Thank you, Richard.</h2>
+<p class="ty-p a" style="--i:2">For your dedication to teaching every one of your students, and for treating every game in this room with kindness and respect.</p>
+<p class="ty-q a" style="--i:3">From the syllabus: <b>“You matter a lot to me.”</b> It showed, every single week.</p>
+</div>
+<div class="polar a" style="--i:3;width:520px">
+<img src="assets/seq6_flower.gif" alt="The banana reaching the flower" style="width:520px;height:293px;object-fit:cover">
+<p class="polar-c">Thanks for helping every game bloom.</p>
+</div>
+</div>
+<div class="foot" style="color:#4A3420"><p class="foot-l">NaNaBaNaNa</p><div class="pg"></div></div>
+<aside>YINUO · 0:30
+Richard, thank you. For your dedication to teaching every one of your students, and for treating every game in this room, finished or not, with kindness and respect. Your syllabus says, “You matter a lot to me.” It showed, every single week.</aside>
+</section>
+
+<section id="thanks-cohort" class="dark" style="justify-content:center;padding:128px 128px 160px">
+<x-shape class="conf f" kind="ellipse" style="--i:1;left:1500px;top:110px;width:90px;height:90px;background:#F29BB0"></x-shape>
+<x-shape class="conf f" kind="diamond" style="--i:2;left:1680px;top:260px;width:70px;height:70px;background:#FFD45A"></x-shape>
+<x-shape class="conf f" kind="rect" style="--i:3;left:1400px;top:330px;width:60px;height:24px;background:#9CC57E"></x-shape>
+<x-shape class="conf f" kind="ellipse" style="--i:4;left:1720px;top:520px;width:120px;height:120px;background:#E8772E"></x-shape>
+<x-shape class="conf f" kind="diamond" style="--i:2;left:1540px;top:700px;width:90px;height:90px;background:#F29BB0"></x-shape>
+<x-shape class="conf f" kind="ellipse" style="--i:3;left:1300px;top:820px;width:56px;height:56px;background:#FFD45A"></x-shape>
+<x-shape class="conf f" kind="rect" style="--i:5;left:1760px;top:860px;width:70px;height:26px;background:#F29BB0"></x-shape>
+<x-shape class="conf f" kind="ellipse" style="--i:1;left:180px;top:70px;width:50px;height:50px;background:#9CC57E"></x-shape>
+<x-shape class="conf f" kind="diamond" style="--i:4;left:1200px;top:80px;width:56px;height:56px;background:#E8772E"></x-shape>
+<p class="kick a">To our cohort</p>
+<h2 class="cohort-h a" style="--i:1;width:1250px">We watched every one of you grow.</h2>
+<p class="cohort-p a" style="--i:2;width:1200px">Fifteen weeks ago, these were pitches. Today, they’re games. Congratulations, everyone!</p>
+<div class="foot"><p class="foot-l">NaNaBaNaNa</p><div class="pg"></div></div>
+<aside>ALBERT · 0:20
+And to everyone in this room: this semester we got to watch every one of you grow. Fifteen weeks ago, these were pitches. Today, they’re games. Congratulations, everyone.</aside>
+</section>
+
+<section id="end" class="cover">
+<img class="bleed" src="assets/end.jpg" alt="The banana peel at the flower pot on the balcony">
+<div class="scrim"></div>
+<p class="kick a">NaNaBaNaNa</p>
+<h1 class="logo a" style="--i:1">Thank you!</h1>
+<p class="tag a" style="--i:2">One keyboard. One banana in love.</p>
+<p class="names a" style="--i:3">Albert He · Yinuo Chen · Claire Mayfield (Berklee)</p>
+<aside>YINUO, then ALBERT · 0:15
+YINUO: That’s NaNaBaNaNa, made by Albert He, Yinuo Chen, and Claire Mayfield.
+ALBERT: Thank you for your time!</aside>
+</section>
+
+<div id="fx"></div>
+</div>
+<div id="bar"></div><div id="toast"></div><div id="notes"></div>
+<div id="hud"><button id="bprev">←</button><button id="bnext">→</button><button id="bmute">Sound: on</button><button id="bnotes">Notes</button><button id="bfs">Fullscreen</button><button id="bpdf">PDF</button></div>
+<script>window.DECK_SECTIONS={"cover": {"fx": "game", "title": "NaNaBaNaNa", "sub": "CTIN-532 \u00b7 Final presentation"}, "playtests": {"fx": "process", "title": "How we made it", "sub": "Playtests \u00b7 teamwork \u00b7 lessons"}, "c-intro": {"fx": "cohort", "title": "532 2026 Wrapped", "sub": "Everyone in this room"}, "thanks-richard": {"fx": "thanks", "title": "With gratitude", "sub": "To Richard and our cohort"}};window.DECK_GAMES=["The Grand Illusion", "Ballad of the Aptera", "Till Next Time", "Drunk Fighters", "Eyes in the Glass", "Cat-Tastrophe!", "Project Braindance", "NaNaBaNaNa"];</script>
+<script src="app.js"></script>
+</body></html>
