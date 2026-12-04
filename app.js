@@ -78,6 +78,18 @@
     g.gain.value = 0.0001; s.connect(g); g.connect(mus.bus); s.start(t, PRIME); mus.src[n] = s; mus.gain[n] = g;
   }
   function stemGain(n, v, fade) { const g = mus.gain[n]; if (!g) return; const t = now(); g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(Math.max(g.gain.value, 0.0001), t); g.gain.exponentialRampToValueAtTime(Math.max(v, 0.0001), t + fade); }
+  // ---------- the game's own walk / grab sound effects (buttons on the Sound slide) ----------
+  const GSFX = { walk: [1, 2, 3, 4, 5], grab: [1, 2, 3, 4] }, gsfx = { walk: [], grab: [] }, gLast = {};
+  async function loadGameSfx() {
+    await Promise.all(Object.entries(GSFX).flatMap(([k, ns]) => ns.map(async i => { try { const r = await fetch(`assets/sfx/${k}${i}.m4a`); gsfx[k].push(await ac.decodeAudioData(await r.arrayBuffer())); } catch (e) { console.warn('sfx', k, i, e); } })));
+  }
+  function playGameSfx(k) {
+    if (!ac || muted || !gsfx[k] || !gsfx[k].length) return;
+    if (ac.state === 'suspended') ac.resume();
+    const list = gsfx[k]; let i = Math.floor(Math.random() * list.length); if (list.length > 1 && i === gLast[k]) i = (i + 1) % list.length; gLast[k] = i;
+    const steps = k === 'walk' ? 3 : 1;                       // walk: a short run of steps
+    for (let n = 0; n < steps; n++) { const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = list[(i + n) % list.length]; g.gain.value = 1.0; s.connect(g); g.connect(ac.destination); s.start(now() + n * 0.28); }
+  }
   function layers(count) { // how many bars are showing on the Sound slide
     if (!ac || !mus.bus) return;
     if (count >= 1 && !mus.src.kitchen) { const t = now() + 0.05; ['kitchen', 'livingroom', 'balcony'].forEach(n => stemStart(n, t)); }
@@ -262,6 +274,7 @@
     else if (k === 'p' || k === 'P') window.print();
   });
   stage.addEventListener('click', e => { if (!started) return;
+    const sb = e.target.closest && e.target.closest('[data-sfx]'); if (sb) { playGameSfx(sb.dataset.sfx); sb.classList.remove('hit'); void sb.offsetWidth; sb.classList.add('hit'); return; }
     if (e.target.tagName === 'VIDEO') { const v = e.target; v.muted = muted; if (v.paused) v.play(); else v.pause(); return; } const r = stage.getBoundingClientRect(); go(e.clientX < r.left + r.width * 0.25 ? -1 : 1); });
   let mt; addEventListener('mousemove', () => { document.body.classList.add('mouse'); clearTimeout(mt); mt = setTimeout(() => document.body.classList.remove('mouse'), 1800); });
   function toast(t) { const el = document.getElementById('toast'); el.textContent = t; el.style.opacity = 1; clearTimeout(el._t); el._t = setTimeout(() => el.style.opacity = 0, 1200); }
@@ -275,7 +288,7 @@
   document.getElementById('bpdf').onclick = () => window.print();
 
   function begin() {
-    if (started) return; started = true; audio(); loadMusic(); play('chime', 0, [784, 1047]); toast('Sound on · press M to mute');
+    if (started) return; started = true; audio(); loadMusic(); loadGameSfx(); play('chime', 0, [784, 1047]); toast('Sound on · press M to mute');
     const st = document.getElementById('start'); st.style.pointerEvents = 'none'; st.style.transition = 'opacity .4s'; st.style.opacity = 0; setTimeout(() => st.remove(), 450);
     const h = parseInt(location.hash.slice(1), 10);
     const i = h >= 1 && h <= slides.length ? h - 1 : 0;
